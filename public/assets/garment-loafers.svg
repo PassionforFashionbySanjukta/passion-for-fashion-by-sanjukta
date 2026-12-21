@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" fill="none">
+  <rect width="420" height="280" fill="#FFFFFF"/>
+  <!-- Soft studio shadow -->
+  <ellipse cx="145" cy="212" rx="105" ry="16" fill="#E8E1D7"/>
+  <ellipse cx="280" cy="222" rx="105" ry="16" fill="#E2DAD0"/>
+  <!-- Left Loafer -->
+  <g transform="translate(28,88)">
+    <path d="M22 108 C18 90, 26 52, 54 34 C76 20, 108 18, 128 28 C142 36, 152 60, 178 72 C202 83, 224 88, 228 106 C230 116, 220 122, 204 122 L28 122 C18 122, 18 116, 22 108 Z" fill="#3B251B"/>
+    <path d="M24 114 L224 114 C226 118, 220 124, 206 124 L26 124 C18 124, 18 118, 24 114 Z" fill="#1F130D"/>
+    <path d="M24 100 L66 100 L66 114 L24 114 Z" fill="#2A1911"/>
+    <path d="M68 48 C92 34, 124 38, 146 66" stroke="#5A3929" stroke-width="4" stroke-linecap="round"/>
+    <path d="M104 48 L128 52 L120 74 L98 68 Z" fill="#4A2F22" stroke="#2A1911" stroke-width="1.5"/>
+    <ellipse cx="113" cy="61" rx="6" ry="3.5" fill="#1E130D"/>
+    <path d="M150 76 C174 84, 198 90, 214 98" stroke="#6E4A36" stroke-width="2" opacity="0.65" stroke-linecap="round"/>
+  </g>
+  <!-- Right Loafer -->
+  <g transform="translate(160,104)">
+    <path d="M22 108 C18 90, 26 52, 54 34 C76 20, 108 18, 128 28 C142 36, 152 60, 178 72 C202 83, 224 88, 228 106 C230 116, 220 122, 204 122 L28 122 C18 122, 18 116, 22 108 Z" fill="#4A2F22"/>
+    <path d="M24 114 L224 114 C226 118, 220 124, 206 124 L26 124 C18 124, 18 118, 24 114 Z" fill="#21140E"/>
+    <path d="M24 100 L66 100 L66 114 L24 114 Z" fill="#2D1B12"/>
+    <path d="M68 48 C92 34, 124 38, 146 66" stroke="#6E4A36" stroke-width="4" stroke-linecap="round"/>
+    <path d="M104 48 L128 52 L120 74 L98 68 Z" fill="#5B3B2B" stroke="#2D1B12" stroke-width="1.5"/>
+    <ellipse cx="113" cy="61" rx="6" ry="3.5" fill="#21140E"/>
+    <path d="M150 76 C174 84, 198 90, 214 98" stroke="#855E47" stroke-width="2" opacity="0.65" stroke-linecap="round"/>
+  </g>
+</svg>

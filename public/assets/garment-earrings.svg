@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260" fill="none">
+  <rect width="320" height="260" fill="#FFFFFF"/>
+  <ellipse cx="112" cy="212" rx="40" ry="9" fill="#ECE5DB"/>
+  <ellipse cx="208" cy="212" rx="40" ry="9" fill="#ECE5DB"/>
+  <defs>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6CFA0"/>
+      <stop offset="45%" stop-color="#BA9658"/>
+      <stop offset="100%" stop-color="#8A6B39"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0DCAC"/>
+      <stop offset="50%" stop-color="#C5A367"/>
+      <stop offset="100%" stop-color="#8F703B"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Hoop -->
+  <ellipse cx="112" cy="128" rx="44" ry="66" stroke="url(#gold1)" stroke-width="18"/>
+  <ellipse cx="102" cy="124" rx="34" ry="54" stroke="#F6E8C4" stroke-width="2.5" opacity="0.7"/>
+  <rect x="104" y="54" width="16" height="12" rx="3" fill="#B59153"/>
+  <!-- Right Hoop -->
+  <ellipse cx="208" cy="128" rx="44" ry="66" stroke="url(#gold2)" stroke-width="18"/>
+  <ellipse cx="198" cy="124" rx="34" ry="54" stroke="#F6E8C4" stroke-width="2.5" opacity="0.7"/>
+  <rect x="200" y="54" width="16" height="12" rx="3" fill="#B59153"/>
+</svg>

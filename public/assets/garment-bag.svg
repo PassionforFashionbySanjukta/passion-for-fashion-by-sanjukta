@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="none">
+  <rect width="360" height="360" fill="#FFFFFF"/>
+  <ellipse cx="180" cy="316" rx="108" ry="14" fill="#EAE2D9"/>
+  <!-- Strap -->
+  <path d="M98 164 C98 70, 262 70, 262 164" stroke="#53202A" stroke-width="11" stroke-linecap="round"/>
+  <path d="M98 164 C98 76, 262 76, 262 164" stroke="#7A3542" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <!-- Gold side rings -->
+  <rect x="86" y="158" width="22" height="18" rx="6" stroke="#B69560" stroke-width="4" fill="#FFFFFF"/>
+  <rect x="252" y="158" width="22" height="18" rx="6" stroke="#B69560" stroke-width="4" fill="#FFFFFF"/>
+  <!-- Bag Body -->
+  <rect x="68" y="158" width="224" height="148" rx="18" fill="#632632"/>
+  <rect x="74" y="164" width="212" height="136" rx="14" stroke="#7D3644" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+  <!-- Flap -->
+  <path d="M68 174 C68 162, 76 156, 88 156 L272 156 C284 156, 292 162, 292 174 L292 222 C292 238, 274 248, 250 248 L110 248 C86 248, 68 238, 68 222 Z" fill="#732E3C"/>
+  <path d="M78 170 L282 170 L282 220 C282 232, 268 240, 248 240 L112 240 C92 240, 78 232, 78 220 Z" stroke="#964958" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.6"/>
+  <!-- Highlight sheen -->
+  <path d="M90 168 L268 168" stroke="#A65B6A" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+  <!-- Brushed Gold Clasp -->
+  <rect x="158" y="218" width="44" height="28" rx="6" fill="#C4A46D"/>
+  <rect x="163" y="223" width="34" height="18" rx="4" stroke="#8C6E3D" stroke-width="2" fill="#D4B882"/>
+  <rect x="174" y="229" width="12" height="6" rx="2" fill="#632632"/>
+</svg>

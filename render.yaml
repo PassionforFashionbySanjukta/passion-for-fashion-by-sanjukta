@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: passion-for-fashion-by-sanjukta
+    runtime: node
+    plan: starter
+    buildCommand: "echo Zero-dependency build ready"
+    startCommand: "node backend/server.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PAYMENT_MODE
+        value: sandbox
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: INITIAL_FOUNDER_NAME
+        sync: false
+      - key: INITIAL_FOUNDER_EMAIL
+        sync: false
+      - key: INITIAL_FOUNDER_PASSWORD
+        sync: false
+    disk:
+      name: pff-data
+      mountPath: /app/data
+      sizeGB: 1

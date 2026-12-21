@@ -1,0 +1,13 @@
+{
+  "name": "PassionforFashionbySanjukta",
+  "short_name": "PassionforFashionbySanjukta",
+  "description": "Your wardrobe. Your style. Your confidence. Human-led personal styling platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1E1B18",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

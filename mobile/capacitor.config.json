@@ -1,0 +1,19 @@
+{
+  "appId": "com.passionforfashion.sanjukta",
+  "appName": "PassionforFashionbySanjukta",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "SplashScreen": {
+      "launchShowDuration": 1600,
+      "backgroundColor": "#FAF7F2",
+      "showSpinner": false
+    }
+  }
+}

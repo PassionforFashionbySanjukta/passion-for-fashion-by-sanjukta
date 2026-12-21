@@ -1,0 +1,18 @@
+{
+  "name": "passion-for-fashion",
+  "version": "1.0.0",
+  "description": "PassionforFashionbySanjukta — Human-led international personal styling platform (Your wardrobe. Your style. Your confidence.)",
+  "private": true,
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "start:win": "powershell -ExecutionPolicy Bypass -File backend/server.ps1",
+    "mobile:init": "npx cap init \"PassionforFashionbySanjukta\" com.passionforfashion.sanjukta --web-dir=public",
+    "mobile:android": "npx cap add android && npx cap sync android",
+    "mobile:ios": "npx cap add ios && npx cap sync ios"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

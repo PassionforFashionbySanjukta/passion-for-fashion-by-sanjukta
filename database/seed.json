@@ -1,0 +1,1038 @@
+{
+  "currencies": [
+    {
+      "code": "INR",
+      "symbol": "₹",
+      "name": "Indian Rupee",
+      "decimals": 0,
+      "is_active": true
+    },
+    {
+      "code": "USD",
+      "symbol": "$",
+      "name": "US Dollar",
+      "decimals": 2,
+      "is_active": true
+    },
+    {
+      "code": "GBP",
+      "symbol": "£",
+      "name": "British Pound",
+      "decimals": 2,
+      "is_active": true
+    },
+    {
+      "code": "EUR",
+      "symbol": "€",
+      "name": "Euro",
+      "decimals": 2,
+      "is_active": true
+    }
+  ],
+  "countries": [
+    {
+      "code": "IN",
+      "name": "India",
+      "default_currency": "INR",
+      "default_locale": "en",
+      "payment_methods": [
+        "upi",
+        "card",
+        "netbanking"
+      ],
+      "provider": "razorpay",
+      "timezone": "Asia/Kolkata",
+      "is_active": true
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "default_currency": "USD",
+      "default_locale": "en",
+      "payment_methods": [
+        "card",
+        "apple_pay",
+        "google_pay"
+      ],
+      "provider": "stripe",
+      "timezone": "America/New_York",
+      "is_active": true
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "default_currency": "GBP",
+      "default_locale": "en",
+      "payment_methods": [
+        "card",
+        "apple_pay",
+        "google_pay"
+      ],
+      "provider": "stripe",
+      "timezone": "Europe/London",
+      "is_active": true
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "default_currency": "EUR",
+      "default_locale": "en",
+      "payment_methods": [
+        "card",
+        "sepa"
+      ],
+      "provider": "stripe",
+      "timezone": "Europe/Berlin",
+      "is_active": true
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "default_currency": "USD",
+      "default_locale": "en",
+      "payment_methods": [
+        "card"
+      ],
+      "provider": "stripe",
+      "timezone": "Asia/Dubai",
+      "is_active": true
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "default_currency": "USD",
+      "default_locale": "en",
+      "payment_methods": [
+        "card",
+        "paynow"
+      ],
+      "provider": "stripe",
+      "timezone": "Asia/Singapore",
+      "is_active": true
+    }
+  ],
+  "users": [],
+  "style_profiles": [],
+  "wardrobe_collections": [],
+  "wardrobe_items": [],
+  "services": [
+    {
+      "id": "svc-001",
+      "slug": "personal-wardrobe-styling",
+      "name": "Personal Wardrobe Styling",
+      "name_hi": "व्यक्तिगत वॉर्डरोब स्टाइलिंग",
+      "description": "A thoughtful one-on-one review of the garments you already own, transformed into wearable everyday outfits curated personally by Sanjukta.",
+      "description_hi": "आपके मौजूदा कपड़ों की व्यक्तिगत समीक्षा और संयुक्ता द्वारा तैयार किए गए रोज़मर्रा के पहनने योग्य आउटफिट्स।",
+      "inclusions": [
+        "Full digital wardrobe review",
+        "5 personally styled outfit boards",
+        "Layering & proportion notes",
+        "Footwear & accessory pairings"
+      ],
+      "delivery_min_days": 3,
+      "delivery_max_days": 5,
+      "eligibility": "All customers & active plans",
+      "image_url": "/assets/look-wardrobe-styling.jpg",
+      "is_active": true,
+      "sort_order": 1,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 899
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 59
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 49
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 55
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 65
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 65
+        }
+      }
+    },
+    {
+      "id": "svc-002",
+      "slug": "occasion-styling",
+      "name": "Occasion Styling",
+      "name_hi": "विशेष अवसर स्टाइलिंग",
+      "description": "Tailored head-to-toe styling for weddings, dinners, interviews, graduations, or milestones — built around your comfort and climate.",
+      "description_hi": "शादियों, डिनर, इंटरव्यू और त्योहारों के लिए आपके आराम और मौसम के अनुसार पूरी स्टाइलिंग।",
+      "inclusions": [
+        "3 complete occasion looks",
+        "Hair & finishing touches",
+        "Weather & venue comfort notes",
+        "1 revision included"
+      ],
+      "delivery_min_days": 2,
+      "delivery_max_days": 4,
+      "eligibility": "All customers",
+      "image_url": "/assets/look-occasion-saree.jpg?v=2",
+      "is_active": true,
+      "sort_order": 2,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 999
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 49
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 39
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 45
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 52
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 52
+        }
+      }
+    },
+    {
+      "id": "svc-003",
+      "slug": "outfit-reimagining",
+      "name": "Outfit Reimagining",
+      "name_hi": "आउटफिट री-इमेजिनिंग",
+      "description": "Give unworn or tricky pieces fresh life. We pair your forgotten favourites with pieces already in your closet.",
+      "description_hi": "बिना पहने या मुश्किल कपड़ों को आपके मौजूदा वॉर्डरोब के साथ नए और सुंदर अंदाज़ में स्टाइल करें।",
+      "inclusions": [
+        "Up to 3 focus garments",
+        "4 fresh reimagined boards",
+        "Styling tricks & tuck/drape notes"
+      ],
+      "delivery_min_days": 2,
+      "delivery_max_days": 3,
+      "eligibility": "Requires at least 6 wardrobe photos",
+      "image_url": "/assets/look-casual-day.jpg",
+      "is_active": true,
+      "sort_order": 3,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 499
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 39
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 29
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 35
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 39
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 39
+        }
+      }
+    },
+    {
+      "id": "svc-004",
+      "slug": "seasonal-styling",
+      "name": "Seasonal Styling",
+      "name_hi": "मौसमी स्टाइलिंग",
+      "description": "Transition gracefully through Summer, Monsoon, Autumn, Winter, or Spring with breathable, weather-smart outfit formulas.",
+      "description_hi": "गर्मी, मानसून, शरद, सर्दी या वसंत के लिए मौसम के अनुकूल और आरामदायक आउटफिट फॉर्मूले।",
+      "inclusions": [
+        "Seasonal capsule audit",
+        "7 curated outfit flat-lays",
+        "Layering & fabric checklist",
+        "Gap identification list"
+      ],
+      "delivery_min_days": 4,
+      "delivery_max_days": 6,
+      "eligibility": "All customers",
+      "image_url": "/assets/look-seasonal-knit.jpg",
+      "is_active": true,
+      "sort_order": 4,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 999
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 69
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 59
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 65
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 75
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 75
+        }
+      }
+    },
+    {
+      "id": "svc-005",
+      "slug": "shopping-assistance",
+      "name": "Shopping Assistance",
+      "name_hi": "शॉपिंग सहायता",
+      "description": "Intentional, budget-respecting shopping shortlists tailored to fill genuine gaps — never pushing unnecessary trends.",
+      "description_hi": "आपके बजट और ज़रूरत के अनुसार सोच-समझकर चुनी गई शॉपिंग सूची — बिना फिजूल ट्रेंड्स के।",
+      "inclusions": [
+        "Personal gap analysis",
+        "Curated external links by budget",
+        "Styling notes with existing closet"
+      ],
+      "delivery_min_days": 3,
+      "delivery_max_days": 5,
+      "eligibility": "Active plan or standalone",
+      "image_url": "/assets/look-festive-saree.jpg",
+      "is_active": true,
+      "sort_order": 5,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 1099
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 45
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 35
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 39
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 45
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 45
+        }
+      }
+    },
+    {
+      "id": "svc-006",
+      "slug": "complete-style-makeover",
+      "name": "Complete Style Makeover",
+      "name_hi": "कंप्लीट स्टाइल मेकओवर",
+      "description": "A compassionate, unhurried partnership to clarify your identity, reshape your wardrobe, and build lasting outfit confidence.",
+      "description_hi": "आपकी पहचान, आराम और आत्मविश्वास के अनुसार पूरा वॉर्डरोब ट्रांसफॉर्मेशन।",
+      "inclusions": [
+        "Deep-dive discovery chat",
+        "12 bespoke flat-lay looks",
+        "Dedicated lookbook edition",
+        "30-day Q&A support",
+        "3 revisions included"
+      ],
+      "delivery_min_days": 6,
+      "delivery_max_days": 10,
+      "eligibility": "Limited monthly studio slots",
+      "image_url": "/assets/founder-portrait.jpg",
+      "is_active": true,
+      "sort_order": 6,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 1799
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 179
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 145
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 159
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 189
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 189
+        }
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-7d",
+      "name": "7-Day Quick Edit",
+      "name_hi": "7-दिन क्विक एडिट",
+      "description": "Fast, focused support for a single upcoming event or weekend trip.",
+      "validity_days": 7,
+      "request_limit": 1,
+      "revision_limit": 1,
+      "collection_limit": 3,
+      "included_service_ids": [
+        "svc-002",
+        "svc-003"
+      ],
+      "benefits": [
+        "1 personal styling request",
+        "1 thoughtful revision",
+        "Up to 3 wardrobe collections",
+        "Direct founder messaging"
+      ],
+      "is_addon_pack": false,
+      "supports_auto_renew": false,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 1,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 299
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 19
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 15
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 17
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 21
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 21
+        }
+      }
+    },
+    {
+      "id": "plan-14d",
+      "name": "14-Day Occasion Pass",
+      "name_hi": "14-दिन अवसर पास",
+      "description": "Ideal for weddings, travel packing, or a focused wardrobe refresh.",
+      "validity_days": 14,
+      "request_limit": 2,
+      "revision_limit": 2,
+      "collection_limit": 5,
+      "included_service_ids": [
+        "svc-001",
+        "svc-002",
+        "svc-003"
+      ],
+      "benefits": [
+        "2 styling requests",
+        "2 revisions per look",
+        "Up to 5 wardrobe collections",
+        "Downloadable lookbook PDF/PNG"
+      ],
+      "is_addon_pack": false,
+      "supports_auto_renew": false,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 2,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 549
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 35
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 29
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 32
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 39
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 39
+        }
+      }
+    },
+    {
+      "id": "plan-22d",
+      "name": "22-Day Workweek Refresh",
+      "name_hi": "22-दिन वर्कवीक रिफ्रेश",
+      "description": "A full month of working-day confidence without locking into recurring bills.",
+      "validity_days": 22,
+      "request_limit": 3,
+      "revision_limit": 2,
+      "collection_limit": 6,
+      "included_service_ids": [
+        "svc-001",
+        "svc-003",
+        "svc-005"
+      ],
+      "benefits": [
+        "3 styling requests",
+        "2 revisions",
+        "6 wardrobe collections",
+        "Shopping gap checklist"
+      ],
+      "is_addon_pack": false,
+      "supports_auto_renew": false,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 3,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 799
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 49
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 39
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 45
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 55
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 55
+        }
+      }
+    },
+    {
+      "id": "plan-28d",
+      "name": "28-Day Signature Studio",
+      "name_hi": "28-दिन सिग्नेचर स्टूडियो",
+      "description": "Our most-loved recharge for continuous human-led wardrobe styling.",
+      "validity_days": 28,
+      "request_limit": 4,
+      "revision_limit": 3,
+      "collection_limit": 10,
+      "included_service_ids": [
+        "svc-001",
+        "svc-002",
+        "svc-003",
+        "svc-004",
+        "svc-005"
+      ],
+      "benefits": [
+        "4 bespoke styling requests",
+        "3 revisions included",
+        "10 wardrobe collections",
+        "Priority voice & image messaging",
+        "Curated editorial lookbooks"
+      ],
+      "is_addon_pack": false,
+      "supports_auto_renew": true,
+      "is_featured": true,
+      "is_active": true,
+      "sort_order": 4,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 999
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 69
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 55
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 62
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 75
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 75
+        }
+      }
+    },
+    {
+      "id": "plan-56d",
+      "name": "56-Day Dual-Season Edit",
+      "name_hi": "56-दिन ड्यूल-सीज़न एडिट",
+      "description": "Bridge changing weather and upcoming social calendars smoothly.",
+      "validity_days": 56,
+      "request_limit": 8,
+      "revision_limit": 4,
+      "collection_limit": 18,
+      "included_service_ids": [
+        "svc-001",
+        "svc-002",
+        "svc-003",
+        "svc-004",
+        "svc-005"
+      ],
+      "benefits": [
+        "8 styling requests",
+        "4 revisions",
+        "18 wardrobe collections",
+        "Priority scheduling"
+      ],
+      "is_addon_pack": false,
+      "supports_auto_renew": true,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 5,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 1799
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 125
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 99
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 115
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 135
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 135
+        }
+      }
+    },
+    {
+      "id": "plan-84d",
+      "name": "84-Day Complete Style Season",
+      "name_hi": "84-दिन कंप्लीट स्टाइल सीज़न",
+      "description": "A whole quarter alongside your personal stylist for effortless confidence.",
+      "validity_days": 84,
+      "request_limit": 12,
+      "revision_limit": 6,
+      "collection_limit": 30,
+      "included_service_ids": [
+        "svc-001",
+        "svc-002",
+        "svc-003",
+        "svc-004",
+        "svc-005",
+        "svc-006"
+      ],
+      "benefits": [
+        "12 styling requests",
+        "Includes Complete Style Makeover",
+        "30 wardrobe collections",
+        "Express delivery priority"
+      ],
+      "is_addon_pack": false,
+      "supports_auto_renew": true,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 6,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 2499
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 185
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 149
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 169
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 195
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 195
+        }
+      }
+    },
+    {
+      "id": "pack-rev",
+      "name": "Extra Revision Pack (+3)",
+      "name_hi": "अतिरिक्त रिवीज़न पैक (+3)",
+      "description": "Add 3 extra personal revisions to any active styling request.",
+      "validity_days": 30,
+      "request_limit": 0,
+      "revision_limit": 3,
+      "collection_limit": 0,
+      "included_service_ids": [],
+      "benefits": [
+        "+3 human revision rounds"
+      ],
+      "is_addon_pack": true,
+      "supports_auto_renew": false,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 10,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 399
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 9
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 8
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 9
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 10
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 10
+        }
+      }
+    },
+    {
+      "id": "pack-express",
+      "name": "Express 24-Hour Turnaround",
+      "name_hi": "एक्सप्रेस 24-घंटे सेवा",
+      "description": "Elevate one open request to Sanjukta's top priority slot (subject to availability).",
+      "validity_days": 30,
+      "request_limit": 1,
+      "revision_limit": 1,
+      "collection_limit": 0,
+      "included_service_ids": [],
+      "benefits": [
+        "24-hour studio turnaround",
+        "Priority notification"
+      ],
+      "is_addon_pack": true,
+      "supports_auto_renew": false,
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 11,
+      "prices": {
+        "IN": {
+          "currency": "INR",
+          "amount": 699
+        },
+        "US": {
+          "currency": "USD",
+          "amount": 19
+        },
+        "GB": {
+          "currency": "GBP",
+          "amount": 15
+        },
+        "DE": {
+          "currency": "EUR",
+          "amount": 17
+        },
+        "AE": {
+          "currency": "USD",
+          "amount": 19
+        },
+        "SG": {
+          "currency": "USD",
+          "amount": 19
+        }
+      }
+    }
+  ],
+  "subscriptions": [],
+  "styling_requests": [],
+  "studio_boards": [],
+  "lookbook_collections": [
+    {
+      "id": "lbc-pub-1",
+      "customer_id": null,
+      "name": "Minimalist Edit",
+      "description": "Timeless tailoring and breathable neutral silhouettes",
+      "is_public_sample": true
+    },
+    {
+      "id": "lbc-pub-2",
+      "customer_id": null,
+      "name": "Vacation Edit",
+      "description": "Unfussy linen pieces designed to pack light",
+      "is_public_sample": true
+    },
+    {
+      "id": "lbc-pub-3",
+      "customer_id": null,
+      "name": "Festive Edit",
+      "description": "Modern heritage ensembles with quiet sparkle",
+      "is_public_sample": true
+    }
+  ],
+  "lookbooks": [
+    {
+      "id": "lb-pub-1",
+      "collection_id": "lbc-pub-1",
+      "customer_id": null,
+      "title": "Soft Tailoring — Knit & Pleats",
+      "collage_url": "/assets/look-soft-tailoring.jpg?v=3",
+      "garments": [
+        "Cream floral knit turtleneck",
+        "Charcoal pleated mini skirt",
+        "Sheer black tights",
+        "Structured brown bow crossbody",
+        "Chunky neutral sneakers"
+      ],
+      "styling_instructions": "Pair a cozy textured knit with structured box pleats and sleek sheer tights, grounded with cushioned neutral sneakers for effortless modern comfort.",
+      "footwear_suggestions": "Chunky cream-and-taupe sneakers for all-day walking ease.",
+      "accessory_suggestions": "Structured chocolate-brown crossbody bag with ribbon bow charm.",
+      "finishing_suggestions": "Pulled-back natural hair and warm rose-nude lip.",
+      "founder_comments": "A playful, soft-tailored balance of warmth, structure, and everyday confidence.",
+      "reference_urls": [],
+      "shopping_links": [],
+      "is_favourited": false,
+      "is_saved": false,
+      "is_published": true,
+      "is_public_sample": true,
+      "created_at": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "id": "lb-pub-2",
+      "collection_id": "lbc-pub-2",
+      "customer_id": null,
+      "title": "Sunlit Day — Casual & Effortless",
+      "collage_url": "/assets/look-casual-day.jpg",
+      "garments": [
+        "Lilac plaid wrap top",
+        "High-waisted wide-leg denim",
+        "Cream wedge sandals",
+        "Slim crossbody bag"
+      ],
+      "styling_instructions": "Pair a soft patterned wrap top with airy wide-leg denim and a subtle belt for relaxed daytime comfort that still feels thoughtfully put together.",
+      "footwear_suggestions": "Cushioned cream wedges or crisp flat sneakers for effortless walking.",
+      "accessory_suggestions": "Delicate bracelet stack, crossbody bag, and a silk scrunchie.",
+      "finishing_suggestions": "Loose natural curls and a soft berry lip.",
+      "founder_comments": "Proof that everyday casual outfits can feel joyful, confident, and completely effortless.",
+      "reference_urls": [],
+      "shopping_links": [],
+      "is_favourited": false,
+      "is_saved": false,
+      "is_published": true,
+      "is_public_sample": true,
+      "created_at": "2026-11-24T10:00:00.000Z"
+    },
+    {
+      "id": "lb-pub-3",
+      "collection_id": "lbc-pub-3",
+      "customer_id": null,
+      "title": "Modern Festive — Burgundy & Gold",
+      "collage_url": "/assets/look-festive-saree.jpg",
+      "garments": [
+        "Burgundy & antique gold silk saree",
+        "Matching V-neck blouse",
+        "Gold waistbelt",
+        "Black quilted chain bag"
+      ],
+      "styling_instructions": "Elevate a rich heirloom saree with a sculpted waistbelt to define the drape, balancing traditional gold zari with a sleek modern crossbody bag.",
+      "footwear_suggestions": "Cushioned gold or dark metallic low heels for long celebratory nights.",
+      "accessory_suggestions": "Statement choker necklace, stacked pearl-gold bangles, and structured chain bag.",
+      "finishing_suggestions": "Soft romantic waves and luminous festive glow.",
+      "founder_comments": "Celebratory elegance designed for long, joyful evenings.",
+      "reference_urls": [],
+      "shopping_links": [],
+      "is_favourited": false,
+      "is_saved": false,
+      "is_published": true,
+      "is_public_sample": true,
+      "created_at": "2026-11-28T10:00:00.000Z"
+    }
+  ],
+  "conversations": [],
+  "messages": [],
+  "payments": [],
+  "promotions": [
+    {
+      "id": "promo-1",
+      "code": "FIRSTSTYLE15",
+      "title": "First Recharge Welcome",
+      "promo_type": "first_recharge",
+      "discount_type": "percent",
+      "discount_value": 15,
+      "country_codes": [],
+      "valid_until": "2027-06-30",
+      "max_uses": 500,
+      "uses_count": 0,
+      "is_active": true
+    },
+    {
+      "id": "promo-2",
+      "code": "FESTIVE500",
+      "title": "India Festive Season Edit",
+      "promo_type": "festival",
+      "discount_type": "fixed",
+      "discount_value": 500,
+      "currency_code": "INR",
+      "country_codes": [
+        "IN"
+      ],
+      "valid_until": "2027-01-31",
+      "max_uses": 200,
+      "uses_count": 0,
+      "is_active": true
+    },
+    {
+      "id": "promo-3",
+      "code": "GLOBAL10",
+      "title": "International Welcome Offer",
+      "promo_type": "international",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "country_codes": [
+        "US",
+        "GB",
+        "DE",
+        "AE",
+        "SG"
+      ],
+      "valid_until": "2027-03-31",
+      "max_uses": 300,
+      "uses_count": 0,
+      "is_active": true
+    }
+  ],
+  "referrals": [],
+  "gift_cards": [],
+  "reviews": [],
+  "notifications": [],
+  "availability": {
+    "working_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "start_hour": "10:00",
+    "end_hour": "19:00",
+    "timezone": "Asia/Kolkata",
+    "max_active_requests": 15,
+    "standard_days": 4,
+    "priority_days": 2,
+    "express_days": 1,
+    "blocked_dates": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
+  },
+  "consultations": [],
+  "cms": {
+    "hero_eyebrow": {
+      "en": "Human-Led Personal Styling Studio",
+      "hi": "मानव-नेतृत्व व्यक्तिगत स्टाइलिंग स्टूडियो"
+    },
+    "hero_title": {
+      "en": "Your wardrobe. Your style. Your confidence.",
+      "hi": "आपका वॉर्डरोब। आपकी स्टाइल। आपका आत्मविश्वास।"
+    },
+    "hero_subtitle": {
+      "en": "Thoughtful, one-on-one outfit styling curated personally by a real stylist — never automated algorithms. Built around the clothes you own, the life you lead, and the comfort you deserve.",
+      "hi": "एक वास्तविक स्टाइलिस्ट द्वारा व्यक्तिगत रूप से तैयार की गई स्टाइलिंग — कभी स्वचालित एल्गोरिदम नहीं। आपके मौजूदा कपड़ों, जीवनशैली और आराम के अनुसार।"
+    },
+    "about_title": {
+      "en": "Personal style is deeply human — so we keep it that way.",
+      "hi": "व्यक्तिगत स्टाइल गहरी मानवीय है — इसलिए हम इसे वैसा ही रखते हैं।"
+    },
+    "about_body": {
+      "en": "Founded by Sanjukta Paul, PassionforFashionbySanjukta is an international styling studio for beginners and enthusiasts alike. We never push a single aesthetic or body ideal. Instead, we look closely at your existing garments, listen to how you want to feel, and compose editorial outfit boards made strictly for you.",
+      "hi": "संयुक्ता पॉल द्वारा स्थापित, PassionforFashionbySanjukta शुरुआती लोगों और फैशन प्रेमियों दोनों के लिए एक अंतरराष्ट्रीय स्टाइलिंग स्टूडियो है। हम किसी एक एस्थेटिक या बॉडी टाइप को श्रेष्ठ नहीं मानते।"
+    },
+    "contact_email": {
+      "en": "paulsanjukta141@gmail.com",
+      "hi": "paulsanjukta141@gmail.com"
+    },
+    "faqs": [
+      {
+        "q": "Do you use AI to generate my outfits?",
+        "a": "Never. Every garment review, outfit board, and styling note is crafted personally by a real human stylist who gets to know your wardrobe, comfort level, and climate."
+      },
+      {
+        "q": "Do I need to buy new clothes?",
+        "a": "Not at all. Most clients start with Personal Wardrobe Styling or Outfit Reimagining using pieces they already own. Shopping assistance is completely optional."
+      },
+      {
+        "q": "How do recharge plans work?",
+        "a": "Instead of locking you into recurring monthly charges, choose flexible validity periods — 7, 14, 22, 28, 56, or 84 days. When a plan expires, your account, saved outfits, and lookbooks stay yours forever."
+      },
+      {
+        "q": "Are my wardrobe photographs kept private?",
+        "a": "Yes, strictly private by default. Your photos are never shared with other customers or used in marketing without separate, explicit, revocable consent."
+      },
+      {
+        "q": "Do you require body measurements to join?",
+        "a": "Never during registration. Your comfort, personality, and preferences always come first."
+      }
+    ]
+  }
+}
