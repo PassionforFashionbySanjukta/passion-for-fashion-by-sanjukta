@@ -1,9 +1,15 @@
 {
   "version": 2,
   "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "database/seed.json"
+    }
+  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/((?!assets/|css/|js/|manifest\\.json|sw\\.js|api/).*)", "destination": "/index.html" }
+    { "source": "/uploads/(.*)", "destination": "/api/index.js" },
+    { "source": "/((?!assets/|css/|js/|manifest\\.json|sw\\.js|api/|uploads/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
