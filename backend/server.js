@@ -1,5 +1,5 @@
 /**
- * PassionforFashionbySanjukta — Unified Zero-Dependency Node.js Backend API & Static Server
+ * PassionforFashionbySanjukta â€” Unified Zero-Dependency Node.js Backend API & Static Server
  * Supports: Auth (scrypt/sha256 + HMAC tokens), Strict RBAC, Digital Wardrobe,
  * Styling Requests, Studio Boards, Lookbooks, Messages (text/image/voice/doc),
  * Telecom-Style Recharge Plans, Country-Specific Pricing, Promotions, Gift Cards,
@@ -65,12 +65,50 @@ async function getPgSql() {
 
 let _loadedSnapshot = {};
 
+function ensureFounderAccount() {
+  if (!Array.isArray(DB.users)) DB.users = [];
+  if (DB.users.some((u) => !u.deleted_at && (u.role === 'founder' || u.role === 'admin'))) return false;
+
+  if (process.env.FOUNDER_PASSWORD_HASH && process.env.FOUNDER_PASSWORD_SALT && (process.env.FOUNDER_EMAIL || process.env.FOUNDER_PHONE)) {
+    DB.users.push({
+      id: 'u-founder-001',
+      role: 'founder',
+      email: (process.env.FOUNDER_EMAIL || '').trim().toLowerCase() || null,
+      phone: (process.env.FOUNDER_PHONE || '').trim() || null,
+      password_salt: process.env.FOUNDER_PASSWORD_SALT,
+      password_hash: process.env.FOUNDER_PASSWORD_HASH,
+      auth_providers: ['email', 'phone'],
+      is_verified: true,
+      name: process.env.FOUNDER_NAME || 'Sanjukta Paul',
+      country_code: 'IN',
+      preferred_currency: 'INR',
+      preferred_language: 'en',
+      timezone: 'Asia/Kolkata',
+      date_of_birth: null,
+      guardian_consent: false,
+      marketing_photo_consent: true,
+      referral_code: 'SANJUKTA-STUDIO',
+      lifestyle_notes: 'Founder & Principal Personal Stylist at PassionforFashionbySanjukta.',
+      created_at: new Date().toISOString()
+    });
+    return true;
+  }
+
+  const seedFounder = (loadSeed().users || []).find((u) => !u.deleted_at && (u.role === 'founder' || u.role === 'admin'));
+  if (seedFounder) {
+    DB.users.push(seedFounder);
+    return true;
+  }
+  return false;
+}
+
 async function loadDBFromPostgres() {
   const sql = await getPgSql();
   const rows = await sql`SELECT key, data FROM pff_store`;
   if (!rows || rows.length === 0) {
     const seed = loadSeed();
     DB = seed;
+    ensureFounderAccount();
     _loadedSnapshot = {};
     for (const k of DB_COLLECTIONS) {
       if (k in DB) {
@@ -88,6 +126,9 @@ async function loadDBFromPostgres() {
     _loadedSnapshot[row.key] = JSON.stringify(row.data);
   }
   DB = merged;
+  if (ensureFounderAccount()) {
+    await persistDirtyPostgres();
+  }
 }
 
 async function persistDirtyPostgres() {
@@ -156,8 +197,12 @@ async function ensureBlobDBLoaded() {
   if (result && result.statusCode === 200) {
     const text = await new Response(result.stream).text();
     DB = JSON.parse(text);
+    if (ensureFounderAccount()) {
+      await persistBlobDB();
+    }
   } else {
     DB = loadSeed();
+    ensureFounderAccount();
     await persistBlobDB();
   }
   dbDirty = false;
@@ -484,7 +529,7 @@ async function handleApiInner(req, res, pathname, query) {
     }
 
     DB.users.push(newUser);
-    addNotification(newUser.id, 'account', 'Welcome to PassionforFashionbySanjukta', 'Your personal wardrobe and style discovery studio are ready — strictly private by default.', 'overview');
+    addNotification(newUser.id, 'account', 'Welcome to PassionforFashionbySanjukta', 'Your personal wardrobe and style discovery studio are ready â€” strictly private by default.', 'overview');
     const founder = DB.users.find(isFounder);
     if (founder) addNotification(founder.id, 'customer', 'New customer registered', `${name} (${newUser.country_code}) joined PassionforFashionbySanjukta.`, 'founder-customers');
     saveDB();
@@ -975,7 +1020,7 @@ async function handleApiInner(req, res, pathname, query) {
         live_provider_configured: false,
         provider: country === 'IN' ? 'razorpay' : 'stripe',
         summary: { plan_name: plan.name, country, currency: priceEntry.currency, gross: priceEntry.amount, discount, gift_deduction: giftDeduction, net, validity_days: plan.validity_days },
-        message: 'Live payment keys (Razorpay/Stripe) are not configured in this environment. You may record a SANDBOX test authorization to test subscription workflows — no real card or UPI charge occurs.'
+        message: 'Live payment keys (Razorpay/Stripe) are not configured in this environment. You may record a SANDBOX test authorization to test subscription workflows â€” no real card or UPI charge occurs.'
       });
     }
 
@@ -1073,7 +1118,7 @@ async function handleApiInner(req, res, pathname, query) {
 
   // -------- FOUNDER ADMIN ROUTES (STRICT RBAC) --------
   if (pathname.startsWith('/api/admin/')) {
-    if (!isFounder(user)) return json(res, 403, { error: 'Forbidden — Founder/Admin access only.' });
+    if (!isFounder(user)) return json(res, 403, { error: 'Forbidden â€” Founder/Admin access only.' });
 
     if (pathname === '/api/admin/overview' && method === 'GET') {
       const revenueByCurrency = {};
@@ -1267,10 +1312,10 @@ const requestHandler = async (req, res) => {
 if (require.main === module) {
   const server = http.createServer(requestHandler);
   server.listen(PORT, () => {
-    console.log(`\n  ✦ PassionforFashionbySanjukta API & Web Platform`);
-    console.log(`  ✦ Running at http://localhost:${PORT}`);
-    console.log(`  ✦ Payment Mode: ${PAYMENT_MODE} (never fakes live charges)`);
-    console.log(`  ✦ Database: ${DB_PATH}\n`);
+    console.log(`\n  âœ¦ PassionforFashionbySanjukta API & Web Platform`);
+    console.log(`  âœ¦ Running at http://localhost:${PORT}`);
+    console.log(`  âœ¦ Payment Mode: ${PAYMENT_MODE} (never fakes live charges)`);
+    console.log(`  âœ¦ Database: ${DB_PATH}\n`);
   });
 }
 
