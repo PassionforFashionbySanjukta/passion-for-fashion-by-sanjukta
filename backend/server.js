@@ -21,12 +21,102 @@ const DB_PATH = path.join(DATA_DIR, 'db.json');
 const SEED_PATH = path.join(ROOT, 'database', 'seed.json');
 
 const PORT = Number(process.env.PORT || 3000);
-const TOKEN_SECRET = process.env.TOKEN_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'pff-dev-secret-change-in-production-' + path.basename(ROOT));
+const TOKEN_SECRET = process.env.TOKEN_SECRET || 'pff-dev-secret-change-in-production-' + path.basename(ROOT);
 const PAYMENT_MODE = process.env.PAYMENT_MODE || 'sandbox';
+const USE_PG = Boolean(process.env.DATABASE_URL);
+const USE_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_DB_KEY = 'pff/db.json';
+const DB_COLLECTIONS = [
+  'currencies', 'countries', 'users', 'style_profiles', 'wardrobe_collections', 'wardrobe_items',
+  'services', 'plans', 'subscriptions', 'styling_requests', 'studio_boards', 'lookbook_collections',
+  'lookbooks', 'conversations', 'messages', 'payments', 'promotions', 'referrals', 'gift_cards',
+  'reviews', 'notifications', 'availability', 'consultations', 'cms'
+];
 
-if (!TOKEN_SECRET) throw new Error('TOKEN_SECRET is required in production.');
+if (!USE_BLOB && !USE_PG) {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+}
 
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+let _blobSdk = null;
+async function getBlobSdk() {
+  if (!_blobSdk) _blobSdk = await import('@vercel/blob');
+  return _blobSdk;
+}
+
+let _pgSql = null;
+let _pgReady = false;
+async function getPgSql() {
+  if (!_pgSql) {
+    const mod = await import('@neondatabase/serverless');
+    _pgSql = mod.neon(process.env.DATABASE_URL);
+  }
+  if (!_pgReady) {
+    await _pgSql`
+      CREATE TABLE IF NOT EXISTS pff_store (
+        key TEXT PRIMARY KEY,
+        data JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    _pgReady = true;
+  }
+  return _pgSql;
+}
+
+let _loadedSnapshot = {};
+
+async function loadDBFromPostgres() {
+  const sql = await getPgSql();
+  const rows = await sql`SELECT key, data FROM pff_store`;
+  if (!rows || rows.length === 0) {
+    const seed = loadSeed();
+    DB = seed;
+    _loadedSnapshot = {};
+    for (const k of DB_COLLECTIONS) {
+      if (k in DB) {
+        const val = JSON.stringify(DB[k]);
+        await sql`INSERT INTO pff_store (key, data, updated_at) VALUES (${k}, ${val}::jsonb, NOW()) ON CONFLICT (key) DO NOTHING`;
+        _loadedSnapshot[k] = val;
+      }
+    }
+    return;
+  }
+  const merged = loadSeed();
+  _loadedSnapshot = {};
+  for (const row of rows) {
+    merged[row.key] = row.data;
+    _loadedSnapshot[row.key] = JSON.stringify(row.data);
+  }
+  DB = merged;
+}
+
+async function persistDirtyPostgres() {
+  const sql = await getPgSql();
+  for (const k of DB_COLLECTIONS) {
+    if (!(k in DB)) continue;
+    const serialized = JSON.stringify(DB[k]);
+    if (_loadedSnapshot[k] !== serialized) {
+      await sql`
+        INSERT INTO pff_store (key, data, updated_at)
+        VALUES (${k}, ${serialized}::jsonb, NOW())
+        ON CONFLICT (key) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()
+      `;
+      _loadedSnapshot[k] = serialized;
+    }
+  }
+}
+
+function loadSeed() {
+  const seed = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
+  seed.users = (seed.users || []).map((u) => {
+    if (u.password_plain_seed) {
+      u.password_hash = hashPassword(u.password_plain_seed, u.password_salt);
+      delete u.password_plain_seed;
+    }
+    return u;
+  });
+  return seed;
+}
 
 function sha256(str) {
   return crypto.createHash('sha256').update(String(str)).digest('hex');
@@ -40,52 +130,71 @@ function uid(prefix = 'id') {
   return `${prefix}-${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
 }
 
-function initialFounderFromEnv() {
-  const name = (process.env.INITIAL_FOUNDER_NAME || '').trim();
-  const email = (process.env.INITIAL_FOUNDER_EMAIL || '').trim().toLowerCase();
-  const password = process.env.INITIAL_FOUNDER_PASSWORD || '';
-  if (!name && !email && !password) return null;
-  if (!name || !email || !password || !email.includes('@') || password.length < 12) {
-    throw new Error('Set INITIAL_FOUNDER_NAME, INITIAL_FOUNDER_EMAIL, and an INITIAL_FOUNDER_PASSWORD of at least 12 characters.');
-  }
-  const salt = crypto.randomBytes(16).toString('hex');
-  return {
-    id: uid('u-founder'),
-    role: 'founder',
-    email,
-    password_salt: salt,
-    password_hash: hashPassword(password, salt),
-    auth_providers: ['email'],
-    is_verified: true,
-    name,
-    country_code: 'IN',
-    preferred_currency: 'INR',
-    preferred_language: 'en',
-    timezone: 'Asia/Kolkata',
-    date_of_birth: null,
-    guardian_consent: false,
-    marketing_photo_consent: false,
-    referral_code: 'SANJUKTA-STUDIO',
-    lifestyle_notes: '',
-    created_at: new Date().toISOString()
-  };
-}
-
 function loadDB() {
-  const isNew = !fs.existsSync(DB_PATH);
-  const db = isNew ? JSON.parse(fs.readFileSync(SEED_PATH, 'utf8')) : JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
-  db.users = Array.isArray(db.users) ? db.users : [];
-  const founder = initialFounderFromEnv();
-  if (founder && !db.users.some((u) => u.role === 'founder' || u.role === 'admin')) {
-    db.users.push(founder);
+  if (USE_PG || USE_BLOB) return loadSeed();
+  if (!fs.existsSync(DB_PATH)) {
+    const seed = loadSeed();
+    fs.writeFileSync(DB_PATH, JSON.stringify(seed, null, 2), 'utf8');
+    return seed;
   }
-  if (isNew || founder) fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf8');
-  return db;
+  return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
 }
 
 let DB = loadDB();
+let dbDirty = false;
+let pendingUploads = [];
+
+async function ensureBlobDBLoaded() {
+  if (USE_PG) {
+    await loadDBFromPostgres();
+    dbDirty = false;
+    return;
+  }
+  if (!USE_BLOB) return;
+  const { get } = await getBlobSdk();
+  const result = await get(BLOB_DB_KEY, { access: 'private', useCache: false });
+  if (result && result.statusCode === 200) {
+    const text = await new Response(result.stream).text();
+    DB = JSON.parse(text);
+  } else {
+    DB = loadSeed();
+    await persistBlobDB();
+  }
+  dbDirty = false;
+}
+
+async function persistBlobDB() {
+  if (USE_PG) {
+    await persistDirtyPostgres();
+    return;
+  }
+  if (!USE_BLOB) return;
+  const { put } = await getBlobSdk();
+  await put(BLOB_DB_KEY, JSON.stringify(DB), {
+    access: 'private',
+    allowOverwrite: true,
+    addRandomSuffix: false,
+    contentType: 'application/json'
+  });
+}
+
+async function flushPersistence() {
+  if (!USE_PG && !USE_BLOB) return;
+  if (pendingUploads.length) {
+    const batch = pendingUploads.splice(0, pendingUploads.length);
+    await Promise.all(batch);
+  }
+  if (dbDirty) {
+    dbDirty = false;
+    await persistBlobDB();
+  }
+}
 
 function saveDB() {
+  if (USE_PG || USE_BLOB) {
+    dbDirty = true;
+    return;
+  }
   fs.writeFileSync(DB_PATH, JSON.stringify(DB, null, 2), 'utf8');
 }
 
@@ -130,6 +239,10 @@ function isFounder(u) {
 }
 
 function json(res, status, data) {
+  if (res && res.__pffBuffer) {
+    res.__pffCaptured = { status, data };
+    return;
+  }
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
@@ -171,7 +284,18 @@ function saveDataUrl(dataUrl, prefix = 'asset') {
   const extMap = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'application/pdf': 'pdf', 'text/plain': 'txt' };
   const ext = extMap[mime] || 'bin';
   const fname = `${uid(prefix)}.${ext}`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, fname), Buffer.from(m[2], 'base64'));
+  const buf = Buffer.from(m[2], 'base64');
+  if (USE_BLOB) {
+    const p = getBlobSdk().then(({ put }) => put(`pff/uploads/${fname}`, buf, {
+      access: 'private',
+      allowOverwrite: true,
+      addRandomSuffix: false,
+      contentType: mime
+    }));
+    pendingUploads.push(p);
+  } else {
+    fs.writeFileSync(path.join(UPLOAD_DIR, fname), buf);
+  }
   return `/uploads/${fname}`;
 }
 
@@ -272,6 +396,17 @@ function serveFile(req, res, filePath) {
 }
 
 async function handleApi(req, res, pathname, query) {
+  await ensureBlobDBLoaded();
+  dbDirty = false;
+  pendingUploads = [];
+  const capRes = { __pffBuffer: true, __pffCaptured: null };
+  await handleApiInner(req, capRes, pathname, query);
+  await flushPersistence();
+  const out = capRes.__pffCaptured || { status: 404, data: { error: `Unknown endpoint: ${req.method} ${pathname}` } };
+  return json(res, out.status, out.data);
+}
+
+async function handleApiInner(req, res, pathname, query) {
   refreshExpiredSubs();
   const user = getAuthUser(req);
   const method = req.method;
@@ -281,7 +416,7 @@ async function handleApi(req, res, pathname, query) {
   // -------- PUBLIC BOOTSTRAP --------
   if (pathname === '/api/bootstrap' && method === 'GET') {
     return json(res, 200, {
-      app: { name: 'PassionforFashionbySanjukta', tagline: 'Your wardrobe. Your style. Your confidence.', payment_mode: PAYMENT_MODE },
+      app: { name: 'PassionforFashionbySanjukta', tagline: 'Your wardrobe. Your style. Your confidence.', payment_mode: PAYMENT_MODE, storage_mode: USE_PG ? 'neon_postgres' : (USE_BLOB ? 'vercel_blob' : 'local_disk') },
       integrations: {
         razorpay: Boolean(process.env.RAZORPAY_KEY_ID),
         stripe: Boolean(process.env.STRIPE_SECRET_KEY),
@@ -360,7 +495,14 @@ async function handleApi(req, res, pathname, query) {
   if (pathname === '/api/auth/login' && method === 'POST') {
     const body = await readBody(req);
     const identifier = (body.email || body.identifier || '').trim().toLowerCase();
-    const found = DB.users.find((u) => !u.deleted_at && ((u.email && u.email.toLowerCase() === identifier) || (u.phone && u.phone.replace(/\s+/g, '') === identifier.replace(/\s+/g, ''))));
+    const idDigits = identifier.replace(/[^\d]/g, '');
+    const found = DB.users.find((u) => {
+      if (u.deleted_at) return false;
+      const emailMatch = u.email && u.email.toLowerCase() === identifier;
+      const phoneDigits = u.phone ? String(u.phone).replace(/[^\d]/g, '') : '';
+      const phoneMatch = idDigits.length >= 7 && phoneDigits && (phoneDigits === idDigits || phoneDigits.endsWith(idDigits));
+      return emailMatch || phoneMatch;
+    });
     if (!found || found.password_hash !== hashPassword(body.password || '', found.password_salt)) {
       return json(res, 401, { error: 'Invalid credentials. Please check your email/phone and password.' });
     }
@@ -1092,6 +1234,22 @@ const requestHandler = async (req, res) => {
 
     if (pathname.startsWith('/uploads/')) {
       const safeName = path.basename(pathname);
+      if (USE_BLOB) {
+        const { get } = await getBlobSdk();
+        const result = await get(`pff/uploads/${safeName}`, { access: 'private' });
+        if (!result || result.statusCode !== 200) {
+          res.writeHead(404);
+          return res.end('Not found');
+        }
+        const buf = Buffer.from(await new Response(result.stream).arrayBuffer());
+        res.writeHead(200, {
+          'Content-Type': result.blob.contentType || 'application/octet-stream',
+          'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'private, max-age=3600',
+          'Content-Length': buf.length
+        });
+        return res.end(buf);
+      }
       return serveFile(req, res, path.join(UPLOAD_DIR, safeName));
     }
 
