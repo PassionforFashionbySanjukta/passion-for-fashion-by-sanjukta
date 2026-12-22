@@ -67,7 +67,18 @@ let _loadedSnapshot = {};
 
 function ensureFounderAccount() {
   if (!Array.isArray(DB.users)) DB.users = [];
-  if (DB.users.some((u) => !u.deleted_at && (u.role === 'founder' || u.role === 'admin'))) return false;
+  const existing = DB.users.find((u) => !u.deleted_at && (u.role === 'founder' || u.role === 'admin'));
+  if (existing) {
+    let changed = false;
+    if (process.env.FOUNDER_PASSWORD_HASH && process.env.FOUNDER_PASSWORD_SALT) {
+      if (existing.password_hash !== process.env.FOUNDER_PASSWORD_HASH || existing.password_salt !== process.env.FOUNDER_PASSWORD_SALT) {
+        existing.password_hash = process.env.FOUNDER_PASSWORD_HASH;
+        existing.password_salt = process.env.FOUNDER_PASSWORD_SALT;
+        changed = true;
+      }
+    }
+    return changed;
+  }
 
   if (process.env.FOUNDER_PASSWORD_HASH && process.env.FOUNDER_PASSWORD_SALT && (process.env.FOUNDER_EMAIL || process.env.FOUNDER_PHONE)) {
     DB.users.push({
@@ -545,7 +556,11 @@ async function handleApiInner(req, res, pathname, query) {
       if (u.deleted_at) return false;
       const emailMatch = u.email && u.email.toLowerCase() === identifier;
       const phoneDigits = u.phone ? String(u.phone).replace(/[^\d]/g, '') : '';
-      const phoneMatch = idDigits.length >= 7 && phoneDigits && (phoneDigits === idDigits || phoneDigits.endsWith(idDigits));
+      const phoneMatch = idDigits.length >= 7 && phoneDigits && (
+        phoneDigits === idDigits ||
+        phoneDigits.endsWith(idDigits) ||
+        (phoneDigits.length >= 10 && idDigits.endsWith(phoneDigits))
+      );
       return emailMatch || phoneMatch;
     });
     if (!found || found.password_hash !== hashPassword(body.password || '', found.password_salt)) {
